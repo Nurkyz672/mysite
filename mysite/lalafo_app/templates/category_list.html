@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Категории</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rubik', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 50px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bubbles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: rise 15s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% {
+                bottom: -100px;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                bottom: 110%;
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 4.5em;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.3em;
+            font-weight: 400;
+        }
+
+        .search-section {
+            max-width: 600px;
+            margin: 0 auto 60px;
+        }
+
+        .search-box {
+            position: relative;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 20px 28px;
+            font-size: 18px;
+            background: transparent;
+            border: none;
+            color: white;
+            outline: none;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 28px;
+            padding: 45px 35px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .category-card:hover::before {
+            opacity: 1;
+        }
+
+        .category-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow:
+                0 30px 60px rgba(0, 0, 0, 0.3),
+                0 0 60px rgba(255, 255, 255, 0.2);
+        }
+
+        .icon-wrapper {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            margin: 0 auto 28px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .category-card:hover .icon-wrapper {
+            transform: rotateY(360deg) scale(1.1);
+            box-shadow: 0 15px 50px rgba(255, 255, 255, 0.4);
+        }
+
+        .category-name {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-text {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1em;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .action-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: white;
+            border: none;
+            border-radius: 12px;
+            color: #667eea;
+            font-weight: 700;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Rubik', sans-serif;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            background: #f0f0f0;
+        }
+
+        @media (max-width: 1024px) {
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bubbles" id="bubbles"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Категории</h1>
+            <p class="subtitle">Выберите направление</p>
+        </div>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="🔍 Поиск..." id="searchInput">
+            </div>
+        </div>
+
+        <div class="categories-grid" id="categoriesGrid">
+            {% for category in categories %}
+            <div class="category-card" data-name="{{ category.category_name|lower }}">
+                <div class="icon-wrapper">
+                    {% if 'одежд' in category.category_name|lower %}👕
+                    {% elif 'транспорт' in category.category_name|lower %}🚗
+                    {% elif 'обув' in category.category_name|lower %}👟
+                    {% elif 'дом' in category.category_name|lower %}🏠
+                    {% elif 'сад' in category.category_name|lower %}🌳
+                    {% elif 'еда' in category.category_name|lower or 'кухня' in category.category_name|lower %}🍕
+                    {% elif 'мода' in category.category_name|lower %}👗
+                    {% elif 'книг' in category.category_name|lower %}📚
+                    {% elif 'спорт' in category.category_name|lower %}⚽
+                    {% elif 'музык' in category.category_name|lower %}🎵
+                    {% elif 'авто' in category.category_name|lower or 'машин' in category.category_name|lower %}🚙
+                    {% elif 'техник' in category.category_name|lower or 'электрон' in category.category_name|lower %}💻
+                    {% elif 'красот' in category.category_name|lower %}💄
+                    {% elif 'путешеств' in category.category_name|lower %}✈️
+                    {% elif 'игр' in category.category_name|lower %}🎮
+                    {% elif 'животн' in category.category_name|lower or 'питом' in category.category_name|lower %}🐾
+                    {% elif 'здоров' in category.category_name|lower %}💊
+                    {% elif 'бизнес' in category.category_name|lower %}💼
+                    {% else %}💎
+                    {% endif %}
+                </div>
+                <div class="category-name">{{ category.category_name }}</div>
+                <div class="category-text">Нажмите для перехода</div>
+                <button class="action-btn">ОТКРЫТЬ →</button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        // Создаем пузыри
+        const bubblesContainer = document.getElementById('bubbles');
+        for (let i = 0; i < 15; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            const size = Math.random() * 60 + 40;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.animationDelay = Math.random() * 10 + 's';
+            bubble.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            bubblesContainer.appendChild(bubble);
+        }
+
+        // Поиск
+        const searchInput = document.getElementById('searchInput');
+        const cards = document.querySelectorAll('.category-card');
+
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+
+            cards.forEach(card => {
+                const categoryName = card.dataset.name;
+                if (categoryName.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Клик
+        cards.forEach(card => {
+            card.addEventListener('click', function() {
+                const categoryName = this.querySelector('.category-name').textContent;
+                console.log('Открыта категория:', categoryName);
+            });
+        });
+    </script>
+</body>
+</html>

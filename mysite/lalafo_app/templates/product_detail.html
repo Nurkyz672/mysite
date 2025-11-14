@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.product_name }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+
+        .product-detail {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .product-image-container {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .no-image {
+            color: #999;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        .product-info {
+            padding: 40px;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .product-title {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2d3748;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .product-condition {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .condition-new {
+            background: #48bb78;
+            color: white;
+        }
+
+        .condition-used {
+            background: #ed8936;
+            color: white;
+        }
+
+        .product-price {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .price-label {
+            font-size: 0.4em;
+            color: #718096;
+            font-weight: normal;
+        }
+
+        .product-details {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+            gap: 15px;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-icon {
+            font-size: 1.5em;
+            min-width: 40px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #4a5568;
+            min-width: 150px;
+        }
+
+        .detail-value {
+            color: #2d3748;
+            font-size: 1.1em;
+        }
+
+        .phone-value {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 1.3em;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 114, 255, 0.3);
+        }
+
+        .btn-edit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 114, 255, 0.4);
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .product-meta {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #e2e8f0;
+            color: #718096;
+            flex-wrap: wrap;
+        }
+
+        .product-description {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .description-title {
+            font-size: 1.5em;
+            color: #2d3748;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .description-text {
+            color: #4a5568;
+            font-size: 1.1em;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .product-title {
+                font-size: 1.8em;
+            }
+
+            .product-price {
+                font-size: 2.2em;
+            }
+
+            .product-info {
+                padding: 25px;
+            }
+
+            .product-image-container {
+                height: 350px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{% url 'product_list' %}" class="back-button">
+            ← Назад к каталогу
+        </a>
+
+        <div class="product-detail">
+            {% if product.imge %}
+            <div class="product-image-container">
+                <img src="{{ product.imge.url }}" alt="{{ product.product_name }}">
+            </div>
+            {% else %}
+            <div class="product-image-container">
+                <div class="no-image">📷 Нет изображения</div>
+            </div>
+            {% endif %}
+
+            <div class="product-info">
+                <div class="product-header">
+                    <h1 class="product-title">{{ product.product_name }}</h1>
+                    <span class="product-condition {% if product.product_type %}condition-new{% else %}condition-used{% endif %}">
+                        {% if product.product_type %}✨ Новый{% else %}🔄 Б/У{% endif %}
+                    </span>
+                </div>
+
+                <div class="product-price">
+                    {{ product.price }} <span class="price-label">сом</span>
+                </div>
+
+                {% if product.description %}
+                <div class="product-description">
+                    <h2 class="description-title">📝 Описание</h2>
+                    <p class="description-text">{{ product.description }}</p>
+                </div>
+                {% endif %}
+
+                <div class="product-details">
+                    <div class="detail-row">
+                        <span class="detail-icon">📱</span>
+                        <span class="detail-label">Телефон:</span>
+                        <span class="detail-value phone-value">{{ product.phone_number }}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-icon">📦</span>
+                        <span class="detail-label">Состояние:</span>
+                        <span class="detail-value">
+                            {% if product.product_type %}Новый товар{% else %}Б/У (Использованный){% endif %}
+                        </span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-icon">📅</span>
+                        <span class="detail-label">Дата создания:</span>
+                        <span class="detail-value">{{ product.created|date:"d.m.Y" }}</span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="{% url 'product_update' product.pk %}" class="btn btn-edit">
+                        ✏️ Редактировать
+                    </a>
+                    <a href="{% url 'product_delete' product.pk %}" class="btn btn-delete">
+                        🗑️ Удалить
+                    </a>
+                </div>
+
+                <div class="product-meta">
+                    <div class="meta-item">
+                        <span>🆔</span>
+                        <span>ID: {{ product.pk }}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span>🕒</span>
+                        <span>Обновлено: {{ product.created|date:"d.m.Y" }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

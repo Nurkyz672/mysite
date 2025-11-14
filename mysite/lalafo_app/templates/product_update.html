@@ -1,0 +1,106 @@
+<form method="post" enctype="multipart/form-data" class="product-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <div class="form-buttons">
+        <button type="submit" class="save-button">💾 Сохранить</button>
+        <a href="{% url 'product_list' %}" class="back-button">⬅ Назад</a>
+    </div>
+</form>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    /* 🌟 Общий стиль формы */
+    .product-form {
+        background: white;
+        padding: 40px 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .product-form p {
+        margin-bottom: 20px;
+    }
+
+    .product-form label {
+        font-weight: 600;
+        color: #2d3748;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .product-form input,
+    .product-form select,
+    .product-form textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #cbd5e0;
+        border-radius: 10px;
+        font-size: 1em;
+        transition: all 0.3s ease;
+    }
+
+    .product-form input:focus,
+    .product-form select:focus,
+    .product-form textarea:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 8px rgba(102, 126, 234, 0.5);
+        outline: none;
+    }
+
+    /* Кнопки */
+    .form-buttons {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 30px;
+    }
+
+    /* 💾 Сохранить */
+    .save-button {
+        background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+        color: white;
+        font-size: 1em;
+        font-weight: 600;
+        padding: 12px 28px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        box-shadow: 0 0 15px rgba(0, 150, 255, 0.5);
+        transition: all 0.3s ease;
+    }
+
+    .save-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 25px rgba(0, 200, 255, 0.8);
+    }
+
+    /* ⬅ Назад */
+    .back-button {
+        background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+        color: white;
+        font-size: 1em;
+        font-weight: 600;
+        padding: 12px 28px;
+        border-radius: 30px;
+        text-decoration: none;
+        box-shadow: 0 0 15px rgba(255, 140, 80, 0.5);
+        transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 25px rgba(255, 180, 100, 0.8);
+    }
+</style>
